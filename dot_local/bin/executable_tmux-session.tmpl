@@ -103,7 +103,7 @@ if [[ $? != 0 ]]; then
         tmux send-keys   -t "$session":4 "lazygit" C-m
 
         # Assign hotkey to switch to the session.
-        bind M-2 "attach-session -t $session"
+        tmux bind M-2 "attach-session -t $session"
 
         # Focus the editor window when entering.
         window=2
@@ -125,7 +125,7 @@ if [[ $? != 0 ]]; then
         tmux send-keys   -t "$session":4 "lazygit" C-m
 
         # Assign hotkey to switch to the session.
-        bind M-3 "attach-session -t $session"
+        tmux bind M-3 "attach-session -t $session"
 
         # Focus the editor window when entering.
         window=2
@@ -142,7 +142,7 @@ if [[ $? != 0 ]]; then
         tmux new-window  -t "$session":4 -n lazygit
 
         # Assign hotkey to switch to the session.
-        bind M-4 "attach-session -t $session"
+        tmux bind M-4 "attach-session -t $session"
 
         # Focus the editor window when entering.
         window=2
