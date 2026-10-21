@@ -41,6 +41,15 @@
     delete-nontracking-branches = "! git branch --list --format \"%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)\" | sed '/^$/d' | xargs git branch -D "
     sync = "!f() { git checkout --quiet --detach; git fetch origin $1:$1; git checkout --quiet -; }; f"
 
+    config-all = "!f() { \
+        if [ -z \"$1\" ] || [ -z \"$2\" ]; then \
+            echo \"Usage: git config-all <key> <value>\"; \
+            exit 1; \
+        fi; \
+        git config \"$1\" \"$2\" && \
+        git submodule foreach --recursive git config \"$1\" \"$2\"; \
+        }; f"
+
 [difftool "gvim"]
     cmd = "gvim -f -d -O2 -c \"wincmd l\" \"$LOCAL\" \"$REMOTE\""
 
