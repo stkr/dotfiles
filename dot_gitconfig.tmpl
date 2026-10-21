@@ -18,6 +18,7 @@
     logsa = log --pretty=format:"%C(auto)%h%d\\ %s%Cblue\\ [%cn]"
     logl = log --pretty=format:"%C(auto)%h%d\\ %s%Cblue\\ [%cn]" --stat
     logg = log --pretty=format:"%C(auto)%h%d\\ %s%Cblue\\ [%cn]" --all --graph
+    logc = "!f() { git log -n ${1:-10} --pretty=format:%s | xsel -b; }; f"
 
     ls = ls-files
     lsm = ls-files -m
