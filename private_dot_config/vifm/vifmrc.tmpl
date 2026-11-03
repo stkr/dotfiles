@@ -184,6 +184,16 @@ command! tsend tsend "%c"; read
 " You can also add %CLEAR if you want to clear screen before running FUSE
 " program.
 
+" Conf {{/* 
+The mime subsystem sometimes interprets conf files as text/html.
+This caues them to be opened with lynx which is annoying. While
+this is a bit of a hack to circumvent it that way, a short 
+investigation into the source revealed that a proper fix is way 
+too complex (~/.magic file, recompilation of mime database, 
+reference it with MAGIC env variable) and involves particular 
+runtime settings too, so this is the better choice */}}
+filetype {*.conf} vifm-edit.sh %"f:p
+
 " Pdf
 filextype {*.pdf},<application/pdf> zathura %c %i &, apvlv %c, xpdf %c
 fileviewer {*.pdf},<application/pdf> pdftotext -nopgbrk %c -
