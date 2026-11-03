@@ -5,6 +5,19 @@
 {{-     $fzf_supports_config_gen = or (gt $fzf_version_major 0) (and (eq $fzf_version_major 0) (ge $fzf_version_minor 48)) }}
 {{- end -}}
 
+{{- $fish_path := "" }}
+{{- $fish_version_major := 0 }}
+{{- $fish_version_minor := 0 }}
+{{- if stat (joinPath .chezmoi.homeDir "/.local/opt/fish-4.5.0/bin") -}}
+{{-     $fish_path = joinPath .chezmoi.homeDir "/.local/opt/fish-4.5.0/bin" -}}
+{{-     $fish_version_major = 4 -}}
+{{-     $fish_version_minor = 5 -}}
+{{- end -}}
+{{- if lookPath "fish" -}}
+{{-     $fish_version_major = output "bash" "-c" "fish --version | grep -o -e '[0-9]*' | head -n1" | trim | int -}}
+{{-     $fish_version_minor = output "bash" "-c" "fish --version | grep -o -e '[0-9]*' | head -n2 | tail -n1" | trim |int -}}
+{{- end }}
+
 # ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
@@ -276,18 +289,6 @@ export PATH="$PATH:{{ .nvim_path }}"
 {{  end }}
 
 {{- if not (eq (env "USER") "root") }}
-{{-     $fish_path := "" }}
-{{-     $fish_version_major := 0 }}
-{{-     $fish_version_minor := 0 }}
-{{-     if stat (joinPath .chezmoi.homeDir "/.local/opt/fish-4.5.0/bin") -}}
-{{-         $fish_path = joinPath .chezmoi.homeDir "/.local/opt/fish-4.5.0/bin" -}}
-{{-         $fish_version_major = 4 -}}
-{{-         $fish_version_minor = 5 -}}
-{{-     end -}}
-{{-     if lookPath "fish" -}}
-{{-         $fish_version_major = output "bash" "-c" "fish --version | grep -o -e '[0-9]*' | head -n1" | trim | int -}}
-{{-         $fish_version_minor = output "bash" "-c" "fish --version | grep -o -e '[0-9]*' | head -n2 | tail -n1" | trim |int -}}
-{{-     end }}
 
 # We keep the user's shell to be bash (to get all the benefits of .bashrc and .profile etc.), but in
 # case of an interactive shell we drop to fish.
