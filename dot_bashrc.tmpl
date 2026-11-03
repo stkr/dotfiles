@@ -219,7 +219,9 @@ if [ -f  "$HOME/.cargo/env" ]; then
 fi
 
 # Start an ssh agent if not already running or forwarded
-[ -n "$SSH_AUTH_SOCK" ] || eval "$(ssh-agent -s)"
+if [[ "$TERM_PROGRAM" != "vscode" ]]; then
+    [ -n "$SSH_AUTH_SOCK" ] || eval "$(ssh-agent -s)"
+fi
 
 {{ $fdfind := lookPath "fd" }}
 {{- if eq $fdfind "" }}
