@@ -100,6 +100,15 @@ bind-key -T copy-mode-vi Escape            send-keys -X cancel
 {{-     $fg_status_right = "white" }}
 {{- end }}
 
+{{- /* For the ai user, make the tmux status bar have a different background color */}}
+{{- if eq .chezmoi.username "ai" }}
+{{-     $bg_status                 = "#ffa6a6" }}
+{{-     $bg_window_status          = "#ffa6a6" }}
+{{-     $bg_window_status_current  = "#ffa6a6" }}
+{{-     $bg_window_status_bell     = "#ffa6a6" }}
+{{-     $bg_window_status_activity = "#ffa6a6" }}
+{{- end }}
+
 {{- /* As for the hostname - some environments use a ridiculously convoluted
 hostname construct that would fill the whole status bar on its own, therefore,
 we do some static translation to get to a useful value */}}
