@@ -1,5 +1,5 @@
 return {
-    'saghen/blink.pairs',
+    'stkr/blink.pairs',
     enabled = true,
     version = '*', -- (recommended) only required with prebuilt binaries
     dependencies = 'saghen/blink.lib',
@@ -37,10 +37,7 @@ return {
 
         },
         highlights = {
-            -- Highlighting is very slow on large files. Unfortunately there is
-            -- no way to dynamically enable/disable the highlighting. Only mappings
-            -- can be enabled dynamically.
-            enabled = false,
+            enabled = true,
 
             -- requires require('vim._core.ui2').enable({}), otherwise has no effect
             cmdline = true,
