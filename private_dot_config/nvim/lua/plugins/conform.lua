@@ -15,6 +15,7 @@ return
                 ['sh'] = { "shfmt" },
                 ['python'] = { "black" },
                 ['markdown'] = { "rumdl" },
+                ['yaml'] = { "yamlfmt" }
             },
             default_format_opts = {
                 lsp_format = "first",
